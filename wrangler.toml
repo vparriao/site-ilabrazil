@@ -1,0 +1,17 @@
+name = "site-ilabrazil"
+type = "javascript"
+account_id = ""
+workers_dev = false
+routes = []
+zone_id = ""
+
+[build]
+command = ""
+cwd = "./"
+watch_paths = []
+
+[env.production]
+routes = [
+  { pattern = "ilabrazil.com", zone_name = "ilabrazil.com" }
+]
+vars = { ENVIRONMENT = "production" }
