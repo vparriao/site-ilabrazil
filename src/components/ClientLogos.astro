@@ -1,0 +1,27 @@
+---
+const logos = [
+  '/logos/alea.svg',
+  '/logos/ative-solucoes.svg',
+  '/logos/clinica-nutrall.svg',
+  '/logos/club-carnegie.svg',
+  '/logos/cultura-gaucha.svg',
+  '/logos/dale-carnegie-br.svg',
+  '/logos/dale-carnegie.svg',
+  '/logos/eneagrama.svg',
+  '/logos/prosa.svg',
+  '/logos/remate63.svg',
+  '/logos/tael.svg',
+  '/logos/valdiana.svg',
+  '/logos/workcap.svg',
+];
+---
+
+<section class="py-12 bg-white border-y border-brand-border">
+  <div class="container">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 items-center justify-items-center">
+      {logos.map((logo) => (
+        <img src={logo} alt="Logo cliente" class="h-12 opacity-70 hover:opacity-100 transition-opacity" />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+const cases = [
+  '/images/cases/case1.jpg',
+  '/images/cases/case2.jpg',
+  '/images/cases/case3.jpg',
+  '/images/cases/case4.jpg',
+  '/images/cases/case5.jpg',
+  '/images/cases/case6.jpg',
+];
+---
+
+<section id="projetos" class="bg-white">
+  <div class="container">
+    <div class="text-center mb-16">
+      <h4 class="mb-4">Cases de Sucesso</h4>
+      <h2>Confira alguns trabalhos realizados por nós</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {cases.map((image) => (
+        <div class="relative overflow-hidden rounded-lg h-72 hover:shadow-lg transition-shadow">
+          <img
+            src={image}
+            alt="Case de sucesso"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

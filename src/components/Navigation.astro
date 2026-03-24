@@ -1,0 +1,45 @@
+---
+---
+
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border shadow-sm transition-all">
+  <div class="container flex items-center justify-between h-20">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2">
+      <img src="/logos/ila-tailormade.svg" alt="ILA Tailor Made" class="h-10" />
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#quem-somos" class="text-brand-black hover:text-brand-red transition-colors">
+        Quem Somos
+      </a>
+      <a href="#servicos" class="text-brand-black hover:text-brand-red transition-colors">
+        Serviços
+      </a>
+      <a href="#metodologia" class="text-brand-black hover:text-brand-red transition-colors">
+        Metodologia
+      </a>
+      <a href="#projetos" class="text-brand-black hover:text-brand-red transition-colors">
+        Projetos
+      </a>
+    </div>
+
+    <!-- CTA Button -->
+    <a href="https://api.whatsapp.com/send?phone=5551999509901&text=Olá! Preciso impulsionar meu negócio online!" target="_blank" class="btn hidden md:inline-flex">
+      Contato
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden text-brand-red" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<style>
+  nav {
+    backdrop-filter: blur(10px);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+const services = [
+  {
+    title: "Gerenciamento de Mídias Sociais",
+    description: "Elaboramos a sua Linha Editorial, executamos o seu cronograma de postagens e cuidamos das suas redes sociais.",
+    icon: "/icons/s1.svg"
+  },
+  {
+    title: "Tráfego Pago",
+    description: "Impulsionamos as suas publicações, segmentamos os públicos e criamos campanhas estratégicas focadas na expansão.",
+    icon: "/icons/s2.svg"
+  },
+  {
+    title: "Desenvolvimento de Sites",
+    description: "Criamos sites sob medida que garantem que sua marca se destaque e capture leads com landing pages de alto desempenho.",
+    icon: "/icons/s3.svg"
+  },
+  {
+    title: "Produção de Conteúdo",
+    description: "Nossa equipe de redatores cria conteúdo estratégico e criativo para impulsionar o sucesso da sua marca.",
+    icon: "/icons/s4.svg"
+  },
+  {
+    title: "Edição de Vídeos",
+    description: "Transformamos visitantes em clientes com vídeos que vendem, combinando marketing com narrativas convincentes.",
+    icon: "/icons/s5.svg"
+  }
+];
+---
+
+<section id="servicos" class="bg-brand-light">
+  <div class="container">
+    <div class="text-center mb-16">
+      <h4 class="mb-4">NOSSOS SERVIÇOS</h4>
+      <h2>As melhores soluções para o seu negócio</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+      {services.map((service) => (
+        <div class="card p-6 flex flex-col items-center text-center">
+          <img src={service.icon} alt={service.title} class="w-12 h-12 mb-4" />
+          <h3 class="text-base font-semibold mb-3 text-brand-black">{service.title}</h3>
+          <p class="text-sm text-gray-600">{service.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

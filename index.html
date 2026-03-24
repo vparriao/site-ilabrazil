@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILA Tailor Made — Propaganda Inteligente Sob Medida</title>
+  <meta name="description" content="ILA Tailor Made — Agência de marketing 360° focada em estratégias que atraem, convertem e fidelizam clientes." />
+  <link rel="icon" href="public/logos/fav-1-1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root{--red:#e73525;--red-dark:#c62d1e;--black:#0a0a0a;--white:#ffffff;--gray:#f4f4f4;--muted:#888;--border-d:rgba(255,255,255,.1);--border-l:#e8e8e8;--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.64,0,.78,0);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;cursor:none;}
+button{font-family:'Source Sans 3',sans-serif;cursor:none;}
+ul{list-style:none;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;align-items:center;justify-content:center;transition:transform .9s var(--ease-in);}
+#intro.hide{transform:translateY(-100%);}
+.intro-logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,7rem);letter-spacing:.12em;color:var(--white);overflow:hidden;display:flex;}
+.intro-logo span{display:inline-block;transform:translateY(110%);animation:introChar .6s var(--ease-out) forwards;}
+.intro-logo .dot{color:var(--red);}
+.intro-logo span:nth-child(1){animation-delay:.1s;}
+.intro-logo span:nth-child(2){animation-delay:.18s;}
+.intro-logo span:nth-child(3){animation-delay:.26s;}
+.intro-logo span:nth-child(4){animation-delay:.34s;}
+@keyframes introChar{to{transform:translateY(0);}}
+
+/* CURSOR */
+.cursor-dot{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(231,53,37,.45);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .2s,opacity .2s;}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(44px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+.sr.visible{opacity:1;transform:translateY(0);}
+.sr-left{opacity:0;transform:translateX(-50px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+.sr-left.visible{opacity:1;transform:translateX(0);}
+.sr-right{opacity:0;transform:translateX(50px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+.sr-right.visible{opacity:1;transform:translateX(0);}
+.sd-1{transition-delay:.07s;}.sd-2{transition-delay:.14s;}.sd-3{transition-delay:.21s;}
+.sd-4{transition-delay:.28s;}.sd-5{transition-delay:.35s;}.sd-6{transition-delay:.42s;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;height:70px;background:rgba(10,10,10,0);backdrop-filter:blur(0px);transition:background .4s,backdrop-filter .4s,border-bottom .4s;border-bottom:1px solid transparent;}
+.nav.scrolled{background:rgba(10,10,10,.9);backdrop-filter:blur(16px);border-bottom-color:var(--border-d);}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.65rem;letter-spacing:.1em;color:var(--white);transition:opacity .15s;}
+.nav-brand:hover{opacity:.8;}
+.nav-brand .dot{color:var(--red);}
+.nav-links{display:flex;align-items:center;gap:2.5rem;}
+.nav-links a{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);position:relative;padding-bottom:2px;transition:color .2s;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:width .25s var(--ease-out);}
+.nav-links a:hover{color:#fff;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1.4rem;border:1.5px solid rgba(255,255,255,.25);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;position:relative;overflow:hidden;transition:border-color .2s;}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform .3s var(--ease-out);}
+.nav-cta:hover::before{transform:translateX(0);}
+.nav-cta:hover{border-color:var(--red);}
+.nav-cta span,.nav-cta svg{position:relative;z-index:1;}
+.nav-cta svg{width:11px;height:11px;}
+.hamburger{display:none;background:none;border:none;padding:4px;}
+.hamburger svg{display:block;}
+.mobile-nav{display:none;flex-direction:column;background:rgba(10,10,10,.96);backdrop-filter:blur(20px);padding:1.5rem 2rem 2rem;gap:.8rem;border-bottom:1px solid var(--border-d);position:fixed;top:70px;left:0;right:0;z-index:99;transform:translateY(-12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease-out),opacity .3s;}
+.mobile-nav.open{transform:translateY(0);opacity:1;pointer-events:all;display:flex;}
+.mobile-nav a{font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:.6rem 0;border-bottom:1px solid var(--border-d);}
+
+/* HERO */
+#hero{background:var(--black);min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3.5rem 5rem;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px;animation:gridDrift 20s linear infinite;}
+@keyframes gridDrift{0%{background-position:0 0;}100%{background-position:80px 80px;}}
+#hero::after{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(231,53,37,.18) 0%,transparent 70%);top:-10%;right:5%;border-radius:50%;animation:orbFloat 8s ease-in-out infinite;pointer-events:none;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,30px);}}
+.hero-inner{position:relative;z-index:2;}
+.hero-tag{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:2rem;opacity:0;animation:fadeSlideUp .8s var(--ease-out) 1.2s forwards;display:flex;align-items:center;gap:.75rem;}
+.hero-tag::before{content:'';width:32px;height:1.5px;background:var(--red);display:inline-block;}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,11vw,12rem);line-height:.9;letter-spacing:-.01em;color:var(--white);}
+.hero-h1 .line{display:block;overflow:hidden;}
+.hero-h1 .line-inner{display:block;transform:translateY(110%);animation:lineUp .9s var(--ease-out) forwards;}
+.hero-h1 .line:nth-child(1) .line-inner{animation-delay:1.3s;}
+.hero-h1 .line:nth-child(2) .line-inner{animation-delay:1.45s;}
+.hero-h1 .line:nth-child(3) .line-inner{animation-delay:1.6s;}
+.hero-h1 em{font-style:normal;color:var(--red);}
+@keyframes lineUp{to{transform:translateY(0);}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border-d);gap:2rem;opacity:0;animation:fadeSlideUp .8s var(--ease-out) 2s forwards;}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.45);max-width:380px;line-height:1.7;}
+.btn-red{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 2.2rem;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;transition:background .2s;}
+.btn-red::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-101%);transition:transform .3s var(--ease-out);}
+.btn-red:hover::after{transform:translateX(0);}
+.btn-red:hover{background:var(--red-dark);}
+.btn-red span,.btn-red svg{position:relative;z-index:1;}
+.btn-red svg{width:13px;height:13px;}
+.hero-deco{position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(12rem,24vw,22rem);color:rgba(255,255,255,.028);line-height:1;pointer-events:none;user-select:none;z-index:1;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:3.5rem;z-index:2;display:flex;align-items:center;gap:.75rem;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3);opacity:0;animation:fadeSlideUp .8s var(--ease-out) 2.3s forwards;}
+.scroll-hint-line{width:1px;height:40px;background:rgba(255,255,255,.15);animation:scrollLine 2s ease-in-out 2.5s infinite;}
+@keyframes scrollLine{0%,100%{transform:scaleY(1);}50%{transform:scaleY(.4);}}
+
+/* MARQUEE */
+#logos{background:var(--white);border-top:1px solid var(--border-l);border-bottom:1px solid var(--border-l);padding:2rem 0;overflow:hidden;}
+.marquee-wrap{overflow:hidden;}
+.marquee-track{display:flex;align-items:center;animation:marqueeRun 24s linear infinite;width:max-content;}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-item{display:flex;align-items:center;gap:3.5rem;padding:0 3.5rem;}
+.marquee-item img{height:30px;width:auto;filter:grayscale(100%);opacity:.38;transition:filter .3s,opacity .3s;}
+.marquee-item img:hover{filter:grayscale(0%);opacity:1;}
+.marquee-sep{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--red);opacity:.35;flex-shrink:0;}
+@keyframes marqueeRun{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SOBRE */
+#sobre{background:var(--white);padding:8rem 3.5rem;color:var(--black);}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.section-tag{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;}
+.section-tag::before{content:'';width:28px;height:1.5px;background:var(--red);}
+.sobre-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,5.5rem);line-height:.92;color:var(--black);margin-bottom:2rem;}
+.sobre-left p{font-size:1rem;font-weight:300;color:#555;line-height:1.8;}
+.sobre-left p+p{margin-top:.8rem;}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border:1.5px solid var(--black);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-top:2.2rem;position:relative;overflow:hidden;transition:color .3s;}
+.btn-outline::before{content:'';position:absolute;inset:0;background:var(--black);transform:translateX(-101%);transition:transform .3s var(--ease-out);}
+.btn-outline:hover::before{transform:translateX(0);}
+.btn-outline:hover{color:#fff;}
+.btn-outline span,.btn-outline svg{position:relative;z-index:1;}
+.btn-outline svg{width:12px;height:12px;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;}
+.stat{padding:2.8rem 2.5rem;border:1px solid var(--border-l);margin:-1px -1px 0 0;position:relative;overflow:hidden;transition:background .25s;}
+.stat::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .4s var(--ease-out);}
+.stat:hover{background:#fafafa;}
+.stat:hover::after{width:100%;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,5vw,5rem);line-height:1;color:var(--black);letter-spacing:-.02em;transition:color .25s;}
+.stat:hover .stat-num{color:var(--red);}
+.stat-num .suffix{color:var(--red);font-size:60%;}
+.stat-label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#aaa;margin-top:.6rem;line-height:1.5;}
+
+/* SERVIÇOS */
+#servicos{background:var(--black);padding:8rem 3.5rem;}
+.servicos-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4.5rem;gap:2rem;}
+.servicos-header h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,4.5vw,5rem);line-height:.9;color:var(--white);}
+.servicos-header-right{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.35);max-width:260px;line-height:1.7;text-align:right;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);}
+.svc{background:var(--black);padding:3rem 2.5rem 3.5rem;position:relative;overflow:hidden;transition:background .25s;will-change:transform;}
+.svc::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out);}
+.svc:hover{background:#0f0f0f;}
+.svc:hover::before{transform:scaleX(1);}
+.svc:hover .svc-arrow{color:var(--red);transform:translate(4px,-4px);}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.12em;color:var(--red);margin-bottom:2.5rem;}
+.svc-icon{width:44px;height:44px;margin-bottom:1.5rem;opacity:.6;filter:brightness(0) invert(1);transition:opacity .2s;}
+.svc:hover .svc-icon{opacity:1;}
+.svc-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;color:var(--white);margin-bottom:1rem;line-height:1.1;}
+.svc-desc{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.75;}
+.svc-arrow{position:absolute;top:2.5rem;right:2.5rem;color:rgba(255,255,255,.15);font-size:1.1rem;transition:color .2s,transform .25s var(--ease-out);}
+
+/* METODOLOGIA */
+#metodologia{background:var(--white);padding:8rem 3.5rem;color:var(--black);}
+.met-header{margin-bottom:4rem;}
+.met-header h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,5.5rem);line-height:.92;margin-bottom:1.2rem;}
+.met-header p{font-size:1rem;font-weight:300;color:#666;max-width:500px;line-height:1.8;}
+.met-list{border-top:1px solid var(--border-l);}
+.met-row{display:grid;grid-template-columns:60px 1fr 2fr;gap:3rem;align-items:center;padding:3rem 0;border-bottom:1px solid var(--border-l);position:relative;transition:padding-left .35s var(--ease-out);}
+.met-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease-out);}
+.met-row:hover::before{transform:scaleY(1);}
+.met-row:hover{padding-left:1.5rem;}
+.met-idx{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.12em;color:var(--red);}
+.met-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,4.5rem);letter-spacing:.02em;line-height:1;}
+.met-big em{font-style:normal;color:var(--red);}
+.met-text{font-size:.95rem;font-weight:300;color:#666;line-height:1.8;}
+.met-img{width:100%;max-height:460px;object-fit:cover;margin-top:4rem;filter:grayscale(20%);transition:filter .4s;}
+.met-img:hover{filter:grayscale(0%);}
+
+/* CASES */
+#cases{background:var(--black);padding:8rem 3.5rem;}
+.cases-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4.5rem;gap:2rem;}
+.cases-header h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,4.5vw,5rem);line-height:.9;color:var(--white);}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:2px;}
+.case-item{position:relative;overflow:hidden;aspect-ratio:4/3;background:#111;}
+.case-item:first-child{grid-column:span 2;aspect-ratio:unset;min-height:340px;}
+.case-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out),filter .4s;filter:grayscale(25%);}
+.case-item:hover img{transform:scale(1.06);filter:grayscale(0%);}
+.case-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,transparent 55%);opacity:0;transition:opacity .35s;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;}
+.case-item:hover .case-overlay{opacity:1;}
+.case-cat{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:.3rem;}
+.case-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.04em;color:#fff;}
+
+/* CTA */
+#cta{background:var(--red);padding:6rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;position:relative;overflow:hidden;}
+.cta-deco{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(14rem,28vw,26rem);color:rgba(0,0,0,.07);line-height:1;pointer-events:none;user-select:none;}
+.cta-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4.5vw,5rem);color:#fff;line-height:.9;max-width:600px;}
+.cta-left p{font-size:1rem;font-weight:300;color:rgba(255,255,255,.65);margin-top:1.2rem;max-width:480px;line-height:1.7;}
+.btn-white{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 2.4rem;background:#fff;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;position:relative;overflow:hidden;transition:color .3s;}
+.btn-white::before{content:'';position:absolute;inset:0;background:var(--black);transform:translateX(-101%);transition:transform .3s var(--ease-out);}
+.btn-white:hover::before{transform:translateX(0);}
+.btn-white:hover{color:#fff;}
+.btn-white span,.btn-white svg{position:relative;z-index:1;}
+.btn-white svg{width:13px;height:13px;}
+
+/* CONTATO */
+#contato{background:var(--white);padding:8rem 3.5rem;color:var(--black);}
+.contato-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem;align-items:start;}
+.contato-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,4.5vw,5rem);line-height:.92;margin-bottom:1.5rem;}
+.contato-left p{font-size:1rem;font-weight:300;color:#666;line-height:1.8;}
+.contact-info{margin-top:3rem;display:flex;flex-direction:column;gap:1.2rem;}
+.contact-info-item{display:flex;align-items:center;gap:.75rem;font-size:.88rem;font-weight:400;color:#555;}
+.contact-info-item svg{width:16px;height:16px;color:var(--red);flex-shrink:0;}
+.form-wrap{display:flex;flex-direction:column;gap:1.2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#aaa;}
+.form-group input,.form-group textarea,.form-group select{padding:.85rem 0;border:none;border-bottom:1.5px solid #ddd;background:transparent;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:300;color:var(--black);outline:none;transition:border-color .2s;resize:none;-webkit-appearance:none;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-bottom-color:var(--red);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#ccc;}
+.form-check{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;font-weight:300;color:#aaa;}
+.form-check input{width:15px;height:15px;margin-top:2px;accent-color:var(--red);flex-shrink:0;}
+.form-check a{color:var(--red);}
+.btn-submit{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 2.2rem;background:var(--black);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;position:relative;overflow:hidden;transition:background .2s;}
+.btn-submit::after{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform .3s var(--ease-out);}
+.btn-submit:hover::after{transform:translateX(0);}
+.btn-submit span,.btn-submit svg{position:relative;z-index:1;}
+.btn-submit svg{width:13px;height:13px;}
+
+/* FOOTER */
+footer{background:var(--black);padding:5rem 3.5rem 2.5rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;padding-bottom:4rem;border-bottom:1px solid var(--border-d);}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.08em;color:#fff;margin-bottom:1rem;}
+.footer-brand .dot{color:var(--red);}
+.footer-tagline{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.7;}
+.footer-social{display:flex;gap:.6rem;margin-top:1.8rem;}
+.social-link{width:36px;height:36px;border:1px solid var(--border-d);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);transition:border-color .2s,color .2s,background .2s;}
+.social-link:hover{border-color:var(--red);color:#fff;background:var(--red);}
+.social-link svg{width:14px;height:14px;}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:1.5rem;}
+.footer-links{display:flex;flex-direction:column;gap:.7rem;}
+.footer-links a{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.45);transition:color .2s,padding-left .2s;}
+.footer-links a:hover{color:#fff;padding-left:.5rem;}
+.footer-bottom{padding-top:2rem;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:300;color:rgba(255,255,255,.22);}
+
+/* WA */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:200;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,.4);transition:transform .25s var(--ease-out),box-shadow .25s;animation:waPulse 3s ease-in-out 4s infinite;}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.5);animation:none;}
+.wa-float svg{width:26px;height:26px;fill:#fff;}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 24px rgba(37,211,102,.4);}50%{box-shadow:0 4px 40px rgba(37,211,102,.7);}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .nav{padding:0 2rem;}
+  #hero,#sobre,#servicos,#metodologia,#cases,#cta,#contato,footer{padding-left:2rem;padding-right:2rem;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .cases-grid{grid-template-columns:1fr 1fr;}
+  .case-item:first-child{grid-column:span 2;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:block;}
+  .sobre-grid,.contato-grid{grid-template-columns:1fr;gap:3rem;}
+  .servicos-header,.cases-header{flex-direction:column;gap:1rem;}
+  .servicos-header-right{text-align:left;}
+  .services-grid{grid-template-columns:1fr;}
+  .met-row{grid-template-columns:40px 1fr;gap:1.5rem;}
+  .met-text{display:none;}
+  .cases-grid{grid-template-columns:1fr;}
+  .case-item:first-child{grid-column:span 1;}
+  #cta{flex-direction:column;padding:4rem 2rem;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center;}
+  .hero-deco{display:none;}
+  .cta-deco{display:none;}
+}
+@media(max-width:480px){
+  #hero,#sobre,#servicos,#metodologia,#cases,#cta,#contato,footer{padding-left:1.25rem;padding-right:1.25rem;}
+  .nav{padding:0 1.25rem;}
+}
+  </style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro"><div class="intro-logo"><span>I</span><span>L</span><span>A</span><span class="dot">.</span></div></div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<header class="nav" id="mainNav">
+  <a href="#" class="nav-brand"><img src="public/logos/logo ILA-vermelho.png" alt="ILA Tailor Made" style="height:50px;width:auto;"/></a>
+  <nav class="nav-links">
+    <a href="#sobre">Quem Somos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#metodologia">Metodologia</a>
+    <a href="#cases">Projetos</a>
+    <a href="https://api.whatsapp.com/send?phone=5551999509901&text=Olá! Preciso impulsionar meu negócio!" target="_blank" class="nav-cta">
+      <span>Contato</span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg>
+    </a>
+  </nav>
+  <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+    <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+</header>
+<nav class="mobile-nav">
+  <a href="#sobre" onclick="this.closest('.mobile-nav').classList.remove('open')">Quem Somos</a>
+  <a href="#servicos" onclick="this.closest('.mobile-nav').classList.remove('open')">Serviços</a>
+  <a href="#metodologia" onclick="this.closest('.mobile-nav').classList.remove('open')">Metodologia</a>
+  <a href="#cases" onclick="this.closest('.mobile-nav').classList.remove('open')">Projetos</a>
+  <a href="https://api.whatsapp.com/send?phone=5551999509901" target="_blank">Contato ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-deco" aria-hidden="true">360°</div>
+  <div class="hero-inner">
+    <p class="hero-tag">Agência de Marketing 360°</p>
+    <h1 class="hero-h1">
+      <span class="line"><span class="line-inner">Propaganda</span></span>
+      <span class="line"><span class="line-inner"><em>inteligente</em></span></span>
+      <span class="line"><span class="line-inner">sob medida.</span></span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Atraia, converta e fidelize seus clientes com estratégias criadas especialmente para o seu negócio.</p>
+      <a href="https://api.whatsapp.com/send?phone=5551999509901&text=Olá! Preciso impulsionar meu negócio!" target="_blank" class="btn-red">
+        <span>Iniciar projeto</span>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section id="logos">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <img src="public/logos/dale-carnegie.svg" alt="Dale Carnegie" /><span class="marquee-sep">×</span>
+        <img src="public/logos/workcap.svg" alt="WorkCap" /><span class="marquee-sep">×</span>
+        <img src="public/logos/alea.svg" alt="Alea" /><span class="marquee-sep">×</span>
+        <img src="public/logos/clinica-nutrall.svg" alt="Clínica NutrAll" /><span class="marquee-sep">×</span>
+        <img src="public/logos/club-carnegie.svg" alt="Club Carnegie" /><span class="marquee-sep">×</span>
+        <img src="public/logos/cultura-gaucha.svg" alt="Cultura Gaúcha" /><span class="marquee-sep">×</span>
+        <img src="public/logos/eneagrama.svg" alt="Eneagrama" /><span class="marquee-sep">×</span>
+        <img src="public/logos/prosa.svg" alt="Prosa" /><span class="marquee-sep">×</span>
+        <img src="public/logos/remate63.svg" alt="Remate63" /><span class="marquee-sep">×</span>
+        <img src="public/logos/tael.svg" alt="Tael" /><span class="marquee-sep">×</span>
+        <img src="public/logos/valdiana.svg" alt="Valdiana" /><span class="marquee-sep">×</span>
+        <img src="public/logos/ative-solucoes.svg" alt="Ative Soluções" /><span class="marquee-sep">×</span>
+      </div>
+      <div class="marquee-item" aria-hidden="true">
+        <img src="public/logos/dale-carnegie.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/workcap.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/alea.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/clinica-nutrall.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/club-carnegie.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/cultura-gaucha.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/eneagrama.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/prosa.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/remate63.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/tael.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/valdiana.svg" alt="" /><span class="marquee-sep">×</span>
+        <img src="public/logos/ative-solucoes.svg" alt="" /><span class="marquee-sep">×</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-left sr sr-left">
+      <div class="section-tag">Quem Somos</div>
+      <h2>Uma agência focada no seu crescimento</h2>
+      <p>Reunimos profissionais especializados em marketing para elaborar e aplicar as melhores estratégias de crescimento e aumento de faturamento para o seu negócio.</p>
+      <p>Somos uma agência 360°: do planejamento estratégico à execução, com acompanhamento próximo em cada etapa.</p>
+      <a href="https://api.whatsapp.com/send?phone=5551999509901" target="_blank" class="btn-outline">
+        <span>Conheça nosso trabalho</span>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg>
+      </a>
+    </div>
+    <div class="stats-grid sr sr-right">
+      <div class="stat sd-1">
+        <div class="stat-num"><span class="count" data-target="4">0</span><span class="suffix">+</span></div>
+        <div class="stat-label">Países com marcas atendidas e campanhas ativas</div>
+      </div>
+      <div class="stat sd-2">
+        <div class="stat-num"><span class="count" data-target="5">0</span><span class="suffix">M</span></div>
+        <div class="stat-label">Em vendas potencializadas para clientes</div>
+      </div>
+      <div class="stat sd-3">
+        <div class="stat-num"><span class="count" data-target="300">0</span><span class="suffix">+</span></div>
+        <div class="stat-label">Leads gerados para nossos clientes</div>
+      </div>
+      <div class="stat sd-4">
+        <div class="stat-num"><span class="count" data-target="60">0</span><span class="suffix">+</span></div>
+        <div class="stat-label">Campanhas lançadas com sucesso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="servicos-header sr">
+    <div>
+      <div class="section-tag">Nossos Serviços</div>
+      <h2>As melhores soluções<br>para o seu negócio</h2>
+    </div>
+    <p class="servicos-header-right">Soluções completas de marketing digital para empresas que querem crescer de verdade.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc sr sd-1">
+      <div class="svc-num">01</div>
+      <span class="svc-arrow">↗</span>
+      <img src="public/icons/s1.svg" alt="" class="svc-icon" />
+      <div class="svc-title">Mídias Sociais</div>
+      <div class="svc-desc">Linha editorial estratégica, cronograma de postagens e gestão completa das suas redes sociais para conectar sua marca ao público certo.</div>
+    </div>
+    <div class="svc sr sd-2">
+      <div class="svc-num">02</div>
+      <span class="svc-arrow">↗</span>
+      <img src="public/icons/s2.svg" alt="" class="svc-icon" />
+      <div class="svc-title">Tráfego Pago</div>
+      <div class="svc-desc">Campanhas segmentadas no Google e Meta para expandir seu alcance e gerar leads qualificados com ROI mensurável.</div>
+    </div>
+    <div class="svc sr sd-3">
+      <div class="svc-num">03</div>
+      <span class="svc-arrow">↗</span>
+      <img src="public/icons/s3.svg" alt="" class="svc-icon" />
+      <div class="svc-title">Sites & Landing Pages</div>
+      <div class="svc-desc">Desenvolvimento sob medida com foco em conversão, performance e design que representa a identidade da sua empresa.</div>
+    </div>
+    <div class="svc sr sd-4">
+      <div class="svc-num">04</div>
+      <span class="svc-arrow">↗</span>
+      <img src="public/icons/s4.svg" alt="" class="svc-icon" />
+      <div class="svc-title">Produção de Conteúdo</div>
+      <div class="svc-desc">Conteúdo estratégico e criativo para blog, redes sociais e materiais que educam e engajam seu público.</div>
+    </div>
+    <div class="svc sr sd-5">
+      <div class="svc-num">05</div>
+      <span class="svc-arrow">↗</span>
+      <img src="public/icons/s5.svg" alt="" class="svc-icon" />
+      <div class="svc-title">Edição de Vídeos</div>
+      <div class="svc-desc">Vídeos que vendem: narrativa + técnica de marketing para criar peças que geram engajamento e resultados tangíveis.</div>
+    </div>
+    <div class="svc sr sd-6" style="background:#0d0d0d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;min-height:280px;">
+      <a href="https://api.whatsapp.com/send?phone=5551999509901" target="_blank" style="text-align:center;display:block;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.14em;color:rgba(255,255,255,.22);line-height:1.6;">PRECISA DE ALGO<br>DIFERENTE?</div>
+        <div style="width:32px;height:1.5px;background:var(--red);margin:1.2rem auto;"></div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);">Fale com a gente ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section id="metodologia">
+  <div class="met-header sr">
+    <div class="section-tag">Metodologia ILA</div>
+    <h2>Nosso processo<br>criativo</h2>
+    <p>Com o método ILA, você participa de todas as etapas e entende cada estratégia aplicada no seu negócio.</p>
+  </div>
+  <div class="met-list">
+    <div class="met-row sr">
+      <div class="met-idx">01</div>
+      <div class="met-big"><em>I</em>NSIGHT</div>
+      <div class="met-text">Entendemos sua necessidade e mergulhamos fundo no projeto, mapeando oportunidades, desafios e o cenário competitivo do seu mercado.</div>
+    </div>
+    <div class="met-row sr sd-1">
+      <div class="met-idx">02</div>
+      <div class="met-big"><em>L</em>OGIC</div>
+      <div class="met-text">Estruturamos o plano de trabalho e definimos as estratégias que serão adotadas, com metas claras e indicadores mensuráveis.</div>
+    </div>
+    <div class="met-row sr sd-2">
+      <div class="met-idx">03</div>
+      <div class="met-big"><em>A</em>CTION</div>
+      <div class="met-text">Colocamos tudo em prática com acompanhamento próximo, análise de resultados e otimização contínua para maximizar o retorno.</div>
+    </div>
+  </div>
+  <img src="public/images/metodologia.jpg" alt="Metodologia ILA em ação" class="met-img sr" loading="lazy" />
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="cases-header sr">
+    <div>
+      <div class="section-tag">Cases de Sucesso</div>
+      <h2>Resultados que<br>falam por si</h2>
+    </div>
+  </div>
+  <div class="cases-grid">
+    <div class="case-item sr sd-1">
+      <img src="public/images/cases/case1.jpg" alt="Case Dale Carnegie" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Branding · Social Media</div><div class="case-name">Dale Carnegie Brasil</div></div>
+    </div>
+    <div class="case-item sr sd-2">
+      <img src="public/images/cases/case2.jpg" alt="Case WorkCap" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Tráfego Pago</div><div class="case-name">WorkCap</div></div>
+    </div>
+    <div class="case-item sr sd-3">
+      <img src="public/images/cases/case3.jpg" alt="Case NutrAll" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Landing Page · Leads</div><div class="case-name">Clínica NutrAll</div></div>
+    </div>
+    <div class="case-item sr sd-4">
+      <img src="public/images/cases/case4.jpg" alt="Case Remate63" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Conteúdo · Vídeos</div><div class="case-name">Remate 63</div></div>
+    </div>
+    <div class="case-item sr sd-5">
+      <img src="public/images/cases/case5.jpg" alt="Case Cultura Gaúcha" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Social Media</div><div class="case-name">Cultura Gaúcha</div></div>
+    </div>
+    <div class="case-item sr sd-6">
+      <img src="public/images/cases/case6.jpg" alt="Case Valdiana" loading="lazy" />
+      <div class="case-overlay"><div class="case-cat">Branding · Web</div><div class="case-name">Valdiana</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-deco" aria-hidden="true">ILA</div>
+  <div class="cta-left sr sr-left">
+    <h2>Pronto para impulsionar o seu negócio?</h2>
+    <p>Você terá uma equipe especializada, humanizada e eficiente do início ao fim do projeto.</p>
+  </div>
+  <div class="sr sr-right">
+    <a href="https://api.whatsapp.com/send?phone=5551999509901&text=Olá! Preciso impulsionar meu negócio online!" target="_blank" class="btn-white">
+      <span>Falar no WhatsApp</span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-grid">
+    <div class="sr sr-left">
+      <div class="section-tag">Fale Conosco</div>
+      <h2>Vamos criar algo incrível juntos</h2>
+      <p>Preencha o formulário e entraremos em contato em até 24 horas para apresentar as melhores soluções para o seu negócio.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          contato@ilabrazil.com
+        </div>
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          (51) 99950-9901
+        </div>
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Porto Alegre, RS — Brasil
+        </div>
+      </div>
+    </div>
+    <form class="form-wrap sr sr-right" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome *</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(51) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label for="servico">Serviço de interesse</label>
+          <select id="servico" name="servico">
+            <option value="">Selecione...</option>
+            <option>Mídias Sociais</option>
+            <option>Tráfego Pago</option>
+            <option>Sites & Landing Pages</option>
+            <option>Produção de Conteúdo</option>
+            <option>Edição de Vídeos</option>
+            <option>Pacote Completo 360°</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte sobre seu projeto..."></textarea>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="privacy" required />
+        <label for="privacy">Li e concordo com a <a href="#">Política de Privacidade</a></label>
+      </div>
+      <button type="submit" class="btn-submit">
+        <span id="submitText">Enviar mensagem</span>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">ILA<span class="dot">.</span></div>
+      <p class="footer-tagline">Propaganda inteligente<br>sob medida. Agência 360°.</p>
+      <div class="footer-social">
+        <a href="http://instagram.com/ilabrazil" target="_blank" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://web.facebook.com/ilatailormade" target="_blank" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@ilabrazil" target="_blank" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <div class="footer-links">
+        <a href="#sobre">Quem Somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="#cases">Projetos</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <div class="footer-links">
+        <a href="mailto:contato@ilabrazil.com">contato@ilabrazil.com</a>
+        <a href="tel:+5551999509901">(51) 99950-9901</a>
+        <a href="https://api.whatsapp.com/send?phone=5551999509901" target="_blank">WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociais</h4>
+      <div class="footer-links">
+        <a href="http://instagram.com/ilabrazil" target="_blank">Instagram</a>
+        <a href="https://web.facebook.com/ilatailormade" target="_blank">Facebook</a>
+        <a href="https://www.youtube.com/@ilabrazil" target="_blank">YouTube</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 ILA Tailor Made — Todos os direitos reservados</span>
+    <span>Porto Alegre · RS · Brasil</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-float" href="https://api.whatsapp.com/send?phone=5551999509901&text=Olá! Preciso impulsionar meu negócio online!" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-3.055 2.364-3.905 6.75-1.896 10.341 1.231 2.243 3.581 3.607 6.266 3.607 1.635 0 3.181-.406 4.577-1.181l.324-.194 3.365.736-.795-3.24.194-.312a9.888 9.888 0 001.064-5.391c0-5.487-4.144-9.974-9.342-9.974"/></svg>
+</a>
+
+<script>
+/* INTRO */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const intro=document.getElementById('intro');
+    intro.classList.add('hide');
+    setTimeout(()=>intro.remove(),1000);
+  },1600);
+});
+
+/* CURSOR */
+const dot=document.getElementById('cursorDot');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+});
+(function lerp(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(lerp);
+})();
+document.addEventListener('mouseleave',()=>{dot.style.opacity='0';ring.style.opacity='0';});
+document.addEventListener('mouseenter',()=>{dot.style.opacity='1';ring.style.opacity='1';});
+/* Scale on hover interactive */
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    dot.style.transform='translate(-50%,-50%) scale(1.8)';
+    ring.style.width='52px';ring.style.height='52px';
+    ring.style.borderColor='var(--red)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    dot.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.width='36px';ring.style.height='36px';
+    ring.style.borderColor='rgba(231,53,37,.45)';
+  });
+});
+
+/* NAV SCROLL */
+const mainNav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  mainNav.classList.toggle('scrolled',window.scrollY>50);
+},{passive:true});
+
+/* SCROLL REVEAL */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.sr,.sr-left,.sr-right').forEach(el=>revealObs.observe(el));
+
+/* COUNTER */
+function easeOutCubic(t){return 1-Math.pow(1-t,3);}
+function animateCount(el){
+  const target=parseInt(el.dataset.target);
+  const dur=1800;const start=performance.now();
+  (function step(now){
+    const p=Math.min((now-start)/dur,1);
+    el.textContent=Math.floor(easeOutCubic(p)*target);
+    if(p<1)requestAnimationFrame(step);else el.textContent=target;
+  })(start);
+}
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.count[data-target]').forEach(animateCount);
+      counterObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const statsEl=document.querySelector('.stats-grid');
+if(statsEl)counterObs.observe(statsEl);
+
+/* HERO DECO PARALLAX */
+const heroDeco=document.querySelector('.hero-deco');
+if(heroDeco){
+  window.addEventListener('scroll',()=>{
+    heroDeco.style.transform=`translateY(calc(-50% + ${window.scrollY*.25}px))`;
+  },{passive:true});
+}
+
+/* SERVICE CARDS — 3D TILT */
+document.querySelectorAll('.svc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const cx=(e.clientX-r.left)/r.width-.5;
+    const cy=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(700px) rotateX(${-cy*5}deg) rotateY(${cx*5}deg) translateZ(6px)`;
+    card.style.transition='none';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(700px) rotateX(0) rotateY(0) translateZ(0)';
+    card.style.transition='transform .5s var(--ease-out),background .25s';
+  });
+});
+
+/* MET ROWS — on enter/leave */
+document.querySelectorAll('.met-row').forEach(row=>{
+  row.addEventListener('mouseenter',()=>{row.querySelector('.met-big').style.color='var(--red)';});
+  row.addEventListener('mouseleave',()=>{row.querySelector('.met-big').style.color='var(--black)';});
+});
+
+/* FORM SUBMIT */
+const form=document.getElementById('contactForm');
+const submitText=document.getElementById('submitText');
+if(form){
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    submitText.textContent='Enviando...';
+    await new Promise(r=>setTimeout(r,1200));
+    submitText.textContent='Enviado com sucesso ✓';
+    form.reset();
+    setTimeout(()=>submitText.textContent='Enviar mensagem',4000);
+  });
+}
+
+/* MOBILE NAV — close outside */
+document.addEventListener('click',e=>{
+  const mn=document.querySelector('.mobile-nav');
+  const hb=document.querySelector('.hamburger');
+  if(mn&&!mn.contains(e.target)&&!hb.contains(e.target)){mn.classList.remove('open');}
+});
+
+/* REDUCED MOTION */
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.sr,.sr-left,.sr-right').forEach(el=>{el.style.transition='none';el.classList.add('visible');});
+}
+</script>
+</body>
+</html>
